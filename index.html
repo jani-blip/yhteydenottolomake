@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yhteydenottolomake</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#b9dffd',
+                            300: '#7cc5fc',
+                            400: '#36a9f8',
+                            500: '#0c8ee9',
+                            600: '#0070c7',
+                            700: '#0159a3',
+                            800: '#064c86',
+                            900: '#0b406f',
+                            950: '#07284a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg">
+        <!-- Kortti -->
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl shadow-brand-900/30 overflow-hidden border border-white/10">
+
+            <!-- Yläosa -->
+            <div class="bg-gradient-to-r from-brand-600 to-brand-800 px-8 py-6">
+                <div class="flex items-center gap-3 mb-1">
+                    <svg class="w-7 h-7 text-brand-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                    <h1 class="text-2xl font-bold text-white tracking-tight">Ota yhteyttä</h1>
+                </div>
+                <p class="text-brand-100/80 text-sm ml-10">Kerro itsestäsi ja otamme yhteyttä pian.</p>
+            </div>
+
+            <!-- Lomake -->
+            <form id="contactForm" class="px-8 py-6 space-y-5" onsubmit="handleSubmit(event)">
+
+                <!-- Nimi -->
+                <div>
+                    <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nimi</label>
+                    <input type="text" id="name" name="name" required placeholder="Matti Meikäläinen"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400
+                               focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 focus:bg-white
+                               transition-all duration-200">
+                </div>
+
+                <!-- Sähköposti -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Sähköposti</label>
+                    <input type="email" id="email" name="email" required placeholder="matti@esimerkki.fi"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400
+                               focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 focus:bg-white
+                               transition-all duration-200">
+                </div>
+
+                <!-- Puhelin -->
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Puhelin</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+358 40 123 4567"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400
+                               focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 focus:bg-white
+                               transition-all duration-200">
+                </div>
+
+                <!-- Aihe -->
+                <div>
+                    <label for="topic" class="block text-sm font-semibold text-slate-700 mb-1.5">Aihe</label>
+                    <select id="topic" name="topic" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800
+                               focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 focus:bg-white
+                               transition-all duration-200 appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%2394a3b8%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5.23%207.21a.75.75%200%20011.06.02L10%2011.168l3.71-3.938a.75.75%200%20111.08%201.04l-4.25%204.5a.75.75%200%2001-1.08%200l-4.25-4.5a.75.75%200%2001.02-1.06z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E')] bg-[length:20px] bg-[right_16px_center] bg-no-repeat pr-10">
+                        <option value="" disabled selected>Valitse aihe</option>
+                        <option value="tarjous">Pyydä tarjous</option>
+                        <option value="kysymys">Kysymys</option>
+                        <option value="palaute">Palaute</option>
+                        <option value="muu">Muu</option>
+                    </select>
+                </div>
+
+                <!-- Viesti -->
+                <div>
+                    <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5">Viesti</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Kirjoita viestisi tähän..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-800 placeholder-slate-400
+                               focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 focus:bg-white
+                               transition-all duration-200 resize-none"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600
+                           text-white font-semibold py-3.5 px-6 rounded-xl
+                           shadow-lg shadow-brand-500/25 hover:shadow-xl hover:shadow-brand-500/30
+                           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2
+                           transition-all duration-200 active:scale-[0.98]">
+                    <span class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" />
+                        </svg>
+                        Lähetä viesti
+                    </span>
+                </button>
+
+                <!-- Onnistumisviesti -->
+                <div id="successMessage" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl p-4 text-sm font-medium text-center">
+                    <svg class="w-5 h-5 inline-block mr-1.5 -mt-0.5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Viestisi on lähetetty! Otamme yhteyttä pian.
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Alaosan teksti -->
+        <p class="text-center text-brand-200/50 text-xs mt-6">
+            Water Bear Strategy &copy; 2026
+        </p>
+    </div>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const success = document.getElementById('successMessage');
+
+            // Kerää tiedot
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                topic: form.topic.value,
+                message: form.message.value,
+            };
+
+            console.log('Lomakedata:', data);
+
+            // Disable nappi ja näytä lataus
+            btn.disabled = true;
+            btn.innerHTML = '<span class="flex items-center justify-center gap-2"><svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg> Lähetetään...</span>';
+
+            // Simuloi lähetystä
+            setTimeout(() => {
+                success.classList.remove('hidden');
+                form.reset();
+                btn.disabled = false;
+                btn.innerHTML = '<span class="flex items-center justify-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19.5v-15m0 0l-6.75 6.75M12 4.5l6.75 6.75" /></svg> Lähetä viesti</span>';
+
+                // Piilota onnistumisviesti 5s jälkeen
+                setTimeout(() => success.classList.add('hidden'), 5000);
+            }, 1200);
+        }
+    </script>
+
+</body>
+</html>
